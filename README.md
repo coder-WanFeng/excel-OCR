@@ -1,6 +1,6 @@
 # NumPy CNN 教学项目
 
-项目使用 NumPy 从零实现一个 MNIST 手写数字 CNN：卷积、ReLU、最大池化、全连接、Softmax、反向传播和 Adam 更新都在 `main2.py` 中完成。TensorFlow、scikit-learn 和 OpenCV 均不参与训练或推理。
+项目使用 NumPy 从零实现一个 MNIST 手写数字 CNN：卷积、ReLU、最大池化、全连接、Softmax、反向传播和 Adam 更新都在 `main.py` 中完成。TensorFlow、scikit-learn 和 OpenCV 均不参与训练或推理。
 
 `openpyxl` 仅用于生成 Excel 推理演示文件，不参与 CNN 计算。MNIST 首次运行时会通过 Python 标准库下载到用户缓存目录。
 
@@ -8,7 +8,7 @@
 
 ```powershell
 py -m pip install -r requirements.txt
-py main2.py
+py main.py
 ```
 
 默认训练 5 个 epoch，保存 `mnist_numpy_cnn.npz` 和 `mnist_numpy_cnn.xlsx`。首次运行需要网络连接以下载 MNIST。
@@ -16,13 +16,13 @@ py main2.py
 快速教学/冒烟运行：
 
 ```powershell
-py main2.py --epochs 1 --max-train-samples 512 --output demo.xlsx
+py main.py --epochs 1 --max-train-samples 512 --output demo.xlsx
 ```
 
 可调参数：
 
 ```powershell
-py main2.py --epochs 10 --batch-size 64 --learning-rate 0.001
+py main.py --epochs 10 --batch-size 64 --learning-rate 0.001
 ```
 
 ## 网络结构
