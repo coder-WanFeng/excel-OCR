@@ -721,7 +721,7 @@ def export_excel(
     conv_demo.sheet_view.showGridLines = False
     for cell, title in (
         ("A1", "输入 3×3 区域"),
-        ("E1", "Conv1 第 1 个卷积核"),
+        ("E1", f"Conv1 第 {demo_conv_channel + 1} 个卷积核"),
         ("I1", "逐元素乘积"),
     ):
         conv_demo[cell] = title
@@ -750,7 +750,9 @@ def export_excel(
                 f"*{get_column_letter(5 + col)}{row + 2}",
             )
     conv_demo["I6"] = "=SUM(I2:K4)"
-    conv_demo["I7"] = f"=I6+{refs['conv1_b[0]']}"
+    conv_demo["I7"] = (
+        f"=I6+{refs[f'conv1_b[{demo_conv_channel}]']}"
+    )
     conv_demo["I8"] = "=MAX(0,I7)"
     conv_demo["H6"] = "乘积求和"
     conv_demo["H7"] = "加偏置"
